@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Joshua Bong Louisa · Portfolio</title>
 <meta name="description" content="Joshua Bong Louisa, Information Systems student at Binus University. Project management intern candidate who built and shipped Trading Wow, a live market-charting web app, and holds 4 AWS Academy credentials.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joshua Bong Louisa · Project Management Intern Candidate">
+<meta property="og:description" content="Information Systems student at Binus University. Built and shipped Trading Wow, a live market-charting web app. 4 AWS Academy credentials.">
+<meta property="og:url" content="https://joshua-bong-portfolio.vercel.app/">
+<meta property="og:image" content="https://joshua-bong-portfolio.vercel.app/og-portfolio.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -242,6 +248,23 @@ h2 em{font-style:italic;color:var(--ac)}
 .pb li b{color:var(--tx);font-weight:600}
 .pb .tags{margin:auto 0 18px}
 
+/* case study */
+.cs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cs article{position:relative;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:24px 22px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.cs article:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ac) 50%,var(--ln))}
+.cs .st-n{color:var(--hot);margin-bottom:12px}
+.cs h3{font-size:1.18rem;margin-bottom:10px;line-height:1.25}
+.cs p{margin:0;color:var(--mu);font-size:.94rem;line-height:1.55}
+.cs p b{color:var(--tx);font-weight:600}
+.kp{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--ac);color:var(--ac-ink);border-radius:20px;overflow:hidden}
+.kp div{padding:18px 22px;border-left:1px solid color-mix(in srgb,var(--ac-ink) 18%,transparent)}
+.kp div:first-child{border-left:0}
+.kp dd{margin:0;font:600 1.9rem/1 Fraunces,serif}
+.kp dt{opacity:.8;font-size:.86rem;margin-top:6px}
+.kp>div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+@media (max-width:1000px){.cs,.kp{grid-template-columns:repeat(2,1fr)}.kp div:nth-child(3){border-left:0}.kp div:nth-child(n+3){border-top:1px solid color-mix(in srgb,var(--ac-ink) 18%,transparent)}}
+@media (max-width:560px){.cs{grid-template-columns:1fr}}
+
 /* experience */
 .xp{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .xp .card{position:relative;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -437,7 +460,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
 </div>
 <header class="top" id="top"><div class="w">
   <a class="brand" href="#home"><i>J</i><span>Joshua Bong Louisa</span></a>
-  <nav aria-label="Sections"><a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#skills">Skills</a></nav>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#work">Projects</a><a href="#case">Case study</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#skills">Skills</a></nav>
   <div class="tools">
     <button class="tog" id="tog" type="button" aria-label="Switch light or dark theme">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -557,8 +580,19 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
   </div>
 </div></section>
 
+<section id="case"><div class="w">
+  <div class="sh rv"><div class="mono">03 — Case study</div><div><h2>How I run <em>a project.</em></h2><p class="sub">Trading Wow, from idea to a live product: the decisions, trade-offs and risks I managed along the way.</p></div></div>
+  <div class="cs">
+    <article class="rv"><div class="st-n mono">01 · Scope</div><h3>Set the goal and the rules</h3><p>Target user: beginner traders who can't pay for pro tools. Non-negotiable rule: <b>free and honest</b>. No hidden mechanics: no forced price moves, no profit caps, no hidden fee on predictions. Play money only, with a clear legal disclaimer.</p></article>
+    <article class="rv"><div class="st-n mono">02 · Plan</div><h3>Work around real constraints</h3><p>Major exchange APIs are <b>blocked from Indonesia</b>, so I re-sourced live data from Gate, Hyperliquid and CoinGecko. The free hosting tier caps serverless functions at 12, so I <b>routed 8 data feeds through one endpoint</b> instead of paying to upgrade.</p></article>
+    <article class="rv"><div class="st-n mono">03 · Risk</div><h3>Audit security before growth</h3><p>Before inviting more users I ran a <b>security audit</b>: locked database rules to typed fields and verified emails, capped bets, escaped user input, required sign-in tokens on the push API and added security headers, all tested on the Firebase emulator.</p></article>
+    <article class="rv"><div class="st-n mono">04 · Deliver</div><h3>Ship in small, tested releases</h3><p>I worked from my own backlog and shipped one feature set at a time. I directed <b>AI coding assistants as my build team</b>: I wrote the requirements, reviewed every change and tested each release before it went live.</p></article>
+  </div>
+  <dl class="kp rv"><div><dt>Drawing tools shipped</dt><dd>27+</dd></div><div><dt>Chart indicators</dt><dd>40+</dd></div><div><dt>Market data pages</dt><dd>13</dd></div><div><dt>Data sources integrated</dt><dd>10+</dd></div></dl>
+</div></section>
+
 <section id="experience"><div class="w">
-  <div class="sh rv"><div class="mono">03 — Experience</div><div><h2>Experience &amp; <em>education.</em></h2><p class="sub">From organizing school events to running a business, leading a startup team and shipping my own product.</p></div></div>
+  <div class="sh rv"><div class="mono">04 — Experience</div><div><h2>Experience &amp; <em>education.</em></h2><p class="sub">From organizing school events to running a business, leading a startup team and shipping my own product.</p></div></div>
   <div class="xp">
       <div class="card rv"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></i>Work &amp; ventures</h3><div class="tl">
         <div><small class="mono">2024 – now</small><h4>Co-Founder, Olivia Floristry</h4><p>Floral shop in Gading Serpong. Handle operations, stock and finances with my partner, and fulfil 20–30 orders a month in peak season.</p></div>
@@ -578,7 +612,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
 </div></section>
 
 <section id="certifications"><div class="w">
-  <div class="sh rv"><div class="mono">04 — Certifications</div><div><h2>AWS Academy <em>credentials.</em></h2><p class="sub">Four AWS Academy training badges, each verifiable on Credly. Click a badge to verify it.</p></div></div>
+  <div class="sh rv"><div class="mono">05 — Certifications</div><div><h2>AWS Academy <em>credentials.</em></h2><p class="sub">Four AWS Academy training badges, each verifiable on Credly. Click a badge to verify it.</p></div></div>
   <div class="cg">
     <article class="cc rv"><a class="bi" href="https://www.credly.com/go/0SxMTutl" target="_blank" rel="noopener" aria-label="Verify Cloud Foundations badge on Credly"><img src="badge-aws-cloud-foundations.png" alt="AWS Academy Cloud Foundations Trained badge" loading="lazy"></a>
       <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Earned</span>
@@ -604,7 +638,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
 </div></section>
 
 <section id="skills"><div class="w">
-  <div class="sh rv"><div class="mono">05 — Skills</div><div><h2>Tools &amp; <em>talents.</em></h2></div></div>
+  <div class="sh rv"><div class="mono">06 — Skills</div><div><h2>Tools &amp; <em>talents.</em></h2></div></div>
   <div class="sk">
     <div class="card rv"><h3>Technical</h3><ul><li>AWS cloud computing</li><li>HTML, CSS, JavaScript, Firebase</li><li>Excel: Power Pivot, DAX, regression</li><li>UI/UX design in Figma</li></ul></div>
     <div class="card rv"><h3>Analysis &amp; documentation</h3><ul><li>Project scoping &amp; backlog planning</li><li>Requirement gathering</li><li>Use case, ERD, activity diagrams</li><li>Market &amp; user research</li></ul></div>
@@ -613,7 +647,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
 </div></section>
 
 <section id="contact" style="border-top:0;padding-top:24px"><div class="w"><div class="ct rv">
-  <div><div class="mono" style="opacity:.75;margin-bottom:16px">06 — Contact</div><h2>Let's build something <em>useful.</em></h2><p>Open to internships in project management, plus conversations about cloud, data and product work.</p></div>
+  <div><div class="mono" style="opacity:.75;margin-bottom:16px">07 — Contact</div><h2>Let's build something <em>useful.</em></h2><p>Open to internships in project management, plus conversations about cloud, data and product work.</p></div>
   <div class="cl">
     <a class="main" href="mailto:joshuabonglouisa@gmail.com">Email <span>joshuabonglouisa@gmail.com</span></a>
     <a href="https://wa.me/6281284920039" target="_blank" rel="noopener">WhatsApp <span>0812 8492 0039</span></a>

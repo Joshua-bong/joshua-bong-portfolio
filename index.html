@@ -11,10 +11,14 @@
 <meta property="og:url" content="https://joshua-bong-portfolio.vercel.app/">
 <meta property="og:image" content="https://joshua-bong-portfolio.vercel.app/og-portfolio.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://joshua-bong-portfolio.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d5c50'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='38' fill='%23fff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Joshua Bong Louisa","url":"https://joshua-bong-portfolio.vercel.app/","jobTitle":"Project Management Intern Candidate","image":"https://joshua-bong-portfolio.vercel.app/photo.jpg","alumniOf":{"@type":"CollegeOrUniversity","name":"Binus University"},"sameAs":["https://www.linkedin.com/in/joshua-bong-louisa-5569b9325"],"knowsAbout":["Project management","Requirement gathering","AWS","Product management"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
+html{overflow-x:clip}
 :root{
   --bg:#f5f2ec;--sf:#fffdf9;--sf2:#ede8de;--ln:#ddd6c8;--tx:#14181f;--mu:#596170;
   --ac:#0d5c50;--ac-ink:#ffffff;--acs:#dcebe5;--hot:#d9581f;--hots:#fbe3d6;
@@ -48,8 +52,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;op
   background-image:radial-gradient(color-mix(in srgb,var(--tx) 9%,transparent) 1px,transparent 1px);background-size:22px 22px;
   mask-image:linear-gradient(to bottom,#000,transparent 70%)}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--ac);color:var(--ac-ink);padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
 h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;line-height:1.1;letter-spacing:-.015em}
 .w{max-width:1140px;margin:0 auto;padding:0 24px}
 .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
@@ -259,11 +265,22 @@ h2 em{font-style:italic;color:var(--ac)}
 .kp{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--ac);color:var(--ac-ink);border-radius:20px;overflow:hidden}
 .kp div{padding:18px 22px;border-left:1px solid color-mix(in srgb,var(--ac-ink) 18%,transparent)}
 .kp div:first-child{border-left:0}
+.ls{margin-top:18px;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:18px;align-items:start}
+.ls>div{color:var(--mu);font-size:.94rem;line-height:1.55;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:20px 22px;height:100%}
+.ls>div b{display:block;color:var(--tx);font-weight:600;margin-bottom:6px}
+.ls .ls-h{background:transparent;border:0;padding:4px 0;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.ls .ls-h h3{font-size:1.18rem;line-height:1.25;margin:0;color:var(--tx)}
+.ls .st-n{color:var(--hot)}
+.also{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--sf);border:1px dashed var(--ln);border-radius:20px;padding:16px 22px}
+.also .mono{color:var(--hot);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.also p{margin:0;flex:1 1 380px;color:var(--mu);font-size:.94rem;line-height:1.5}
+.also p b{color:var(--tx);font-weight:600}
 .kp dd{margin:0;font:600 1.9rem/1 Fraunces,serif}
 .kp dt{opacity:.8;font-size:.86rem;margin-top:6px}
 .kp>div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 @media (max-width:1000px){.cs,.kp{grid-template-columns:repeat(2,1fr)}.kp div:nth-child(3){border-left:0}.kp div:nth-child(n+3){border-top:1px solid color-mix(in srgb,var(--ac-ink) 18%,transparent)}}
-@media (max-width:560px){.cs{grid-template-columns:1fr}}
+@media (max-width:1000px){.ls{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cs,.ls{grid-template-columns:1fr}}
 
 /* experience */
 .xp{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -300,7 +317,7 @@ h2 em{font-style:italic;color:var(--ac)}
 .cc p{color:var(--mu);font-size:.92rem;margin:0 0 14px;line-height:1.5;flex:1}
 .cc .hr{display:flex;justify-content:space-between;color:var(--mu);padding:12px 0;border-top:1px dashed var(--ln);margin-bottom:12px}
 .cc .lk{display:flex;gap:16px;flex-wrap:wrap}
-.cc .lk a{font-weight:600;font-size:.88rem;color:var(--ac);text-decoration:none;border-bottom:1.5px solid color-mix(in srgb,var(--ac) 35%,transparent)}
+.cc .lk a{font-weight:600;font-size:.88rem;color:var(--ac);text-decoration:none;border-bottom:1.5px solid color-mix(in srgb,var(--ac) 35%,transparent);padding:10px 0 2px;margin-top:-8px}
 .cc .lk a:hover{border-color:var(--ac)}
 
 /* skills */
@@ -318,11 +335,12 @@ h2 em{font-style:italic;color:var(--ac)}
 .ct h2{color:inherit;font-size:clamp(2.2rem,4.6vw,3.4rem)}
 .ct h2 em{color:inherit;opacity:.75}
 .ct p{opacity:.85;margin:18px 0 0;max-width:44ch}
-.cl{display:grid;gap:10px;position:relative;z-index:1}
+.ct>*{min-width:0}
+.cl{display:grid;gap:10px;position:relative;z-index:1;min-width:0}
 .cl a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;border-radius:14px;text-decoration:none;font-weight:600;
   background:color-mix(in srgb,var(--ac-ink) 10%,transparent);border:1px solid color-mix(in srgb,var(--ac-ink) 18%,transparent);transition:background .2s,transform .2s}
 .cl a:hover{background:color-mix(in srgb,var(--ac-ink) 18%,transparent);transform:translateX(4px)}
-.cl a span{opacity:.75;font-weight:500;font-size:.9rem}
+.cl a span{opacity:.75;font-weight:500;font-size:.9rem;min-width:0;text-align:right;overflow-wrap:anywhere}
 .cl a.main{background:var(--ac-ink);color:var(--ac)}
 .cl a.main span{opacity:.8}
 footer{padding:40px 0 56px;color:var(--mu);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -432,9 +450,21 @@ footer{padding:40px 0 56px;color:var(--mu);font-size:.9rem;display:flex;justify-
 }
 @media (max-width:520px){
   .w{padding-left:16px;padding-right:16px}
-  .cg{grid-template-columns:1fr}
+  .cg{grid-template-columns:1fr;gap:14px}
+  .cc{display:grid;grid-template-columns:88px 1fr;column-gap:16px;padding:16px}
+  .cc .bi{grid-row:1/span 5;align-self:start;padding:6px;margin:0}
+  .cc .bi img{max-width:76px}
+  .cc .pill,.cc .ok{justify-self:start}
+  .cc .hr{padding:8px 0;margin-bottom:4px}
+  .ct{padding:36px 18px}
+  .cl a{padding:14px 16px}
+  .cl a span{font-size:.84rem}
   .facts dd{font-size:1.35rem}
   .brand span{display:none}
+}
+@media (max-width:360px){
+  .cl a{flex-direction:column;align-items:flex-start;gap:2px}
+  .cl a span{text-align:left}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -448,6 +478,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
 </script>
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
 <div class="amb" aria-hidden="true">
   <div class="cloud a1"><svg viewBox="0 0 200 90"><use href="#cl"/></svg></div>
   <div class="cloud a2"><svg viewBox="0 0 200 90"><use href="#cl"/></svg></div>
@@ -504,7 +535,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     </dl>
   </div>
   <div class="ph st">
-    <img src="photo.jpg" alt="Photo of Joshua Bong Louisa">
+    <img src="photo.jpg" width="1000" height="1500" fetchpriority="high" alt="Photo of Joshua Bong Louisa">
     <div class="chip"><img src="badge-aws-cloud-architecting.png" alt=""><div><strong>AWS Academy</strong><span>4 badges earned</span></div></div>
   </div>
 </div></div>
@@ -538,17 +569,17 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
   <div class="sh rv"><div class="mono">02 — Projects</div><div><h2>Selected <em>projects.</em></h2><p class="sub">Each one started as a real problem, then went through requirements, documentation and a prototype.</p></div></div>
   <div class="pl">
     <article class="pc rv">
-      <div class="pm tw"><span class="n mono">01</span><a href="https://crypto-chart-three.vercel.app" target="_blank" rel="noopener" aria-label="Open Trading Wow live app"><img src="tradingwow-cover.jpg" alt="Trading Wow logo: free crypto, stock and macro charts"></a><a href="tradingwow-screen.jpg" target="_blank" rel="noopener" aria-label="Open Trading Wow sign-in screen full size"><img src="tradingwow-screen.jpg" alt="Trading Wow sign-in screen with Google and email login and a feature list"></a></div>
+      <div class="pm tw"><span class="n mono">01</span><a href="https://crypto-chart-three.vercel.app" target="_blank" rel="noopener" aria-label="Open Trading Wow live app"><img src="tradingwow-cover.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Trading Wow logo: free crypto, stock and macro charts"></a><a href="tradingwow-screen.jpg" target="_blank" rel="noopener" aria-label="Open Trading Wow sign-in screen full size"><img src="tradingwow-screen.jpg" width="1400" height="987" loading="lazy" decoding="async" alt="Trading Wow sign-in screen with Google and email login and a feature list"></a></div>
       <div class="pb">
         <div class="meta mono">Independent project · Solo · Live web app</div>
         <h3>Trading Wow</h3>
         <ul><li>A free web app for <b>live market charts and paper trading</b>: crypto, US and Indonesian stocks, commodities and macro data, plus a simulated trading account with play-money USDT.</li><li>I built it on my own because I trade crypto spot and saw two problems: good analysis tools are usually paid, and practicing with real money is risky. Trading Wow gives anyone the tools and a safe, honest place to practice.</li><li>Shipped <b>27+ TradingView-style drawing tools</b>, a 13-page derivatives data center, multi-watchlists, weekly leaderboard and predictions, Google and email sign-in with Firebase, and a <b>security audit</b> of database rules and headers.</li></ul>
         <div class="tags"><span>JavaScript</span><span>Firebase</span><span>Vercel</span><span>Product design</span><span>Security</span><span>Fintech</span></div>
-        <div class="row"><a class="btn o sm" href="https://crypto-chart-three.vercel.app" target="_blank" rel="noopener">Open live app ↗</a><a class="btn o sm" href="https://crypto-chart-three.vercel.app/about.html" target="_blank" rel="noopener">About the app ↗</a></div>
+        <div class="row"><a class="btn o sm" href="https://crypto-chart-three.vercel.app" target="_blank" rel="noopener">Open live app ↗</a><a class="btn o sm" href="https://crypto-chart-three.vercel.app/about.html" target="_blank" rel="noopener">About the app ↗</a><a class="btn o sm" href="tradingwow-product-brief.pdf" target="_blank" rel="noopener">Product brief (PDF)</a></div>
       </div>
     </article>
     <article class="pc rv">
-      <div class="pm logo"><span class="n mono">02</span><img src="allfresh-logo.png" alt="AllFresh supermarket logo"></div>
+      <div class="pm logo"><span class="n mono">02</span><img src="allfresh-logo.png" width="720" height="520" loading="lazy" decoding="async" alt="AllFresh supermarket logo"></div>
       <div class="pb">
         <div class="meta mono">Campus minor project · App prototype</div>
         <h3>AllFresh</h3>
@@ -558,7 +589,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
       </div>
     </article>
     <article class="pc rv">
-      <div class="pm saji"><span class="n mono">03</span><img src="saji-logo.jpg" alt="Saji logo: Surplus and Affordable Just-In-time"><a href="saji-screens.jpg" target="_blank" rel="noopener" aria-label="Open Saji prototype screens full size"><img src="saji-screens.jpg" alt="Saji app prototype screens: allergy check, home, catalog and Kenapa SAJI page"></a></div>
+      <div class="pm saji"><span class="n mono">03</span><img src="saji-logo.jpg" width="363" height="271" loading="lazy" decoding="async" alt="Saji logo: Surplus and Affordable Just-In-time"><a href="saji-screens.jpg" target="_blank" rel="noopener" aria-label="Open Saji prototype screens full size"><img src="saji-screens.jpg" width="1969" height="1040" loading="lazy" decoding="async" alt="Saji app prototype screens: allergy check, home, catalog and Kenapa SAJI page"></a></div>
       <div class="pb">
         <div class="meta mono">Venture Creation · Co-Founder &amp; CEO · Team of 5</div>
         <h3>Saji</h3>
@@ -568,7 +599,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
       </div>
     </article>
     <article class="pc rv">
-      <div class="pm logo treasure"><span class="n mono">04</span><img src="treasure-pop-logo.png" alt="Treasure Pop logo: a jewelry jar popping open with gems"></div>
+      <div class="pm logo treasure"><span class="n mono">04</span><img src="treasure-pop-logo.png" width="720" height="720" loading="lazy" decoding="async" alt="Treasure Pop logo: a jewelry jar popping open with gems"></div>
       <div class="pb">
         <div class="meta mono">Group project · Team of 5</div>
         <h3>Treasure Pop</h3>
@@ -578,6 +609,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
       </div>
     </article>
   </div>
+  <div class="also rv"><span class="mono">Also</span><p><b>Excel analytics dashboard</b> · Built a Power Pivot data model with 5 related tables, 10 DAX measures (rankings, ratios, variance from average) and a regression analysis on a coursework personnel dataset.</p><a class="btn o sm" href="Joshua_bong_louisa_2802416135.xlsx" download>Workbook (XLSX)</a><a class="btn o sm" href="dax-measures.txt" target="_blank" rel="noopener">DAX measures</a></div>
 </div></section>
 
 <section id="case"><div class="w">
@@ -589,6 +621,12 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     <article class="rv"><div class="st-n mono">04 · Deliver</div><h3>Ship in small, tested releases</h3><p>I worked from my own backlog and shipped one feature set at a time. I directed <b>AI coding assistants as my build team</b>: I wrote the requirements, reviewed every change and tested each release before it went live.</p></article>
   </div>
   <dl class="kp rv"><div><dt>Drawing tools shipped</dt><dd>27+</dd></div><div><dt>Chart indicators</dt><dd>40+</dd></div><div><dt>Market data pages</dt><dd>13</dd></div><div><dt>Data sources integrated</dt><dd>10+</dd></div></dl>
+  <div class="ls rv">
+    <div class="ls-h"><div class="st-n mono">05 · Reflect</div><h3>What I'd keep doing</h3><a class="btn o sm" href="tradingwow-product-brief.pdf" target="_blank" rel="noopener">Read the 1-page product brief (PDF)</a></div>
+    <div><b>Version control from day one.</b> I lost the source of an early version when I switched accounts and had to rebuild it from the live site. Now every change ships from one source, and I back up before production deploys.</div>
+    <div><b>Honesty is a product decision.</b> The first simulator had mechanics that quietly worked against users, like forced price drift and a profit cap. I removed them and made "no hidden mechanics" a rule every new feature is checked against.</div>
+    <div><b>Measure before guessing.</b> I turned on visitor analytics so the next priorities in my backlog come from how people actually use the app, not from what I assume they want.</div>
+  </div>
 </div></section>
 
 <section id="experience"><div class="w">

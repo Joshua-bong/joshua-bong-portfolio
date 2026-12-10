@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel analytics dashboard · Joshua Bong Louisa</title>
+<meta name="description" content="Power Pivot data model with 5 related tables, 10 DAX measures and a regression analysis, built in Excel by Joshua Bong Louisa.">
+<link rel="canonical" href="https://joshua-bong-portfolio.vercel.app/excel-dashboard.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d5c50'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='38' fill='%23fff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f2ec;--sf:#fffdf9;--ln:#ddd6c8;--tx:#14181f;--mu:#596170;--ac:#0d5c50;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1418;--sf:#161d22;--ln:#26313a;--tx:#e8ecef;--mu:#9aa6b2;--ac:#5fc9b2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--ac)}
+h1{font:600 clamp(1.8rem,5vw,2.6rem)/1.15 Georgia,serif;margin:12px 0 8px}
+h2{font:600 1.25rem Georgia,serif;margin:36px 0 12px}
+.mu{color:var(--mu)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:18px 20px}
+ul{padding-left:20px;margin:0}
+pre{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:18px 20px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;border:1px solid var(--ac);text-decoration:none;font-weight:600}
+.btn.p{background:var(--ac);color:var(--bg)}
+</style>
+</head>
+<body>
+<main>
+<a href="/#work">← Back to portfolio</a>
+<h1>Excel analytics dashboard</h1>
+<p class="mu">Coursework personnel dataset · Excel Power Pivot, DAX and regression</p>
+
+<h2>What it does</h2>
+<div class="card"><ul>
+<li><b>Data model:</b> 5 related tables in Power Pivot (personnel performance fact table plus members, units, trainings and certifications).</li>
+<li><b>10 DAX measures:</b> totals and averages, per-person ratios, share of high scores, variance from the overall average, unit ranking and days from training to evaluation.</li>
+<li><b>Dashboard sheet</b> with 4 charts and slicers, and a <b>regression analysis</b> sheet.</li>
+</ul></div>
+
+<h2>Relationships &amp; DAX measures</h2>
+<pre><code>// Relationships (Power Pivot &gt; Diagram View)
+// &#x27;personel kinerja&#x27;[NRP]          -&gt; anggota[NRP]
+// &#x27;personel kinerja&#x27;[SatuanID]     -&gt; satuan[SatuanID]
+// &#x27;personel kinerja&#x27;[PelatihanID]  -&gt; pelatihan[PelatihanID]
+// &#x27;personel kinerja&#x27;[SertifikasiID]-&gt; sertifikasi[SertifikasiID]
+
+Total Personel := DISTINCTCOUNT(&#x27;personel kinerja&#x27;[NRP])
+Rata Skor := AVERAGE(&#x27;personel kinerja&#x27;[SkorPenilaian])
+Total Kasus := SUM(&#x27;personel kinerja&#x27;[JumlahKasus])
+Rata Kepuasan := AVERAGE(&#x27;personel kinerja&#x27;[KepuasanKomunitas])
+Rata Respon Jam := AVERAGE(&#x27;personel kinerja&#x27;[ResponWaktu (Jam)])
+Kasus per Personel := DIVIDE([Total Kasus], [Total Personel])
+Persen Skor Tinggi := DIVIDE(CALCULATE(COUNTROWS(&#x27;personel kinerja&#x27;), &#x27;personel kinerja&#x27;[KategoriSkor] = &quot;Tinggi&quot;), COUNTROWS(&#x27;personel kinerja&#x27;))
+Selisih dari Rata Semua := [Rata Skor] - CALCULATE([Rata Skor], ALL(&#x27;personel kinerja&#x27;))
+Ranking Satuan := RANKX(ALL(satuan[NamaSatuan]), [Rata Skor])
+Rata Hari Pelatihan ke Evaluasi := AVERAGEX(&#x27;personel kinerja&#x27;, DATEDIFF(&#x27;personel kinerja&#x27;[TanggalPelatihan], &#x27;personel kinerja&#x27;[TanggalEvaluasi], DAY))
+</code></pre>
+
+<div class="row">
+<a class="btn p" href="Joshua_bong_louisa_2802416135.xlsx" download>Download workbook (XLSX)</a>
+<a class="btn" href="dax-measures.txt" target="_blank" rel="noopener">Raw DAX file</a>
+</div>
+</main>
+</body>
+</html>

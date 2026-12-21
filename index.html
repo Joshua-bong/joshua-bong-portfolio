@@ -16,7 +16,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Joshua Bong Louisa","url":"https://joshua-bong-portfolio.vercel.app/","jobTitle":"Incoming Project Manager Intern","image":"https://joshua-bong-portfolio.vercel.app/photo.jpg","alumniOf":{"@type":"CollegeOrUniversity","name":"Binus University"},"sameAs":["https://www.linkedin.com/in/joshua-bong-louisa-5569b9325"],"knowsAbout":["Project management","Requirement gathering","AWS","Product management"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Chakra+Petch:wght@600;700&family=Poppins:wght@600;700&family=Baloo+2:wght@700;800&family=Playfair+Display:wght@700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
 <style>
 html{overflow-x:clip}
 :root{
@@ -423,7 +423,7 @@ footer{padding:20px 0 4px;color:var(--mu);font-size:.9rem;display:flex;justify-c
   .focus h3{margin-bottom:12px}
   .qi{gap:clamp(8px,1.5svh,14px)}
 
-  .pl{grid-auto-rows:1fr;gap:22px}
+  .pl{gap:26px}
   .pb{padding:26px 34px}
   .pb h3{margin-bottom:10px}
   .pb ul{margin-bottom:14px}
@@ -527,6 +527,72 @@ footer{padding:20px 0 4px;color:var(--mu);font-size:.9rem;display:flex;justify-c
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv{opacity:1;transform:none}
 }
+/* each project card carries its own product's look */
+.k-tw{--sf:#0d111b;--sf2:#111827;--ln:#24304a;--tx:#e8eefb;--mu:#9aa8c3;--ac:#6aa8ff;--acs:#17284a;--hot:#35c9a3;--bg:#0d111b;border-radius:6px;color:var(--tx)}
+.k-tw .pb{background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 44px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/44px 100%;--grid:rgba(106,168,255,.055)}
+.k-tw h3{font-family:"Chakra Petch",sans-serif;font-weight:700;letter-spacing:0}
+.k-tw .ps{gap:0;grid-template-columns:repeat(3,1fr);padding:0;border:1px solid var(--ln);background:var(--sf)}
+.k-tw .ps div{padding:12px 16px}.k-tw .ps div+div{border-left:1px solid var(--ln)}
+.k-tw .ps dd{font-family:"Chakra Petch",sans-serif;font-weight:700;color:var(--hot)}
+.k-tw .pb li::before{width:3px;height:14px;top:.38em;left:4px;border-radius:0;transform:none;background:var(--hot)}
+.k-tw .pb li:nth-child(even)::before{background:#f0616d}
+.k-tw .tags span,.k-tw .btn,.k-tw .pg a,.k-tw .pm a{border-radius:4px}
+
+.k-af{--sf:#f3fbf2;--sf2:#dcf2dd;--ln:#c3e0c5;--ac:#0b7a34;--hot:#c22b2b;--tx:#0d2b18;--mu:#48614f;border-radius:40px;color:var(--tx)}
+.k-af h3{font-family:Poppins,sans-serif;font-weight:700;letter-spacing:-.03em}
+.k-af .ps{border:0;padding:0;gap:12px}
+.k-af .ps div{background:var(--sf2);border-radius:22px;padding:14px 22px}
+.k-af .ps dd{font-family:Poppins,sans-serif;font-weight:700}
+.k-af .pb li::before{width:11px;height:11px;top:.5em;left:0;border-radius:0 100% 0 100%;transform:none}
+.k-af .pg a{border-radius:20px}
+
+.k-sj{--sf:#fffaec;--sf2:#fdeed0;--ln:#ead7a9;--ac:#1f5c40;--hot:#b04f00;--tx:#1d3327;--mu:#5a6454;border-radius:28px;color:var(--tx)}
+.k-sj h3{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:2.3rem;line-height:1;letter-spacing:0}
+.k-sj h3::after{content:"";display:block;width:64px;height:15px;margin-top:-1px;border-bottom:6px solid #f7941d;border-radius:0 0 50% 50%}
+.k-sj .ps{border:0;padding:0;gap:12px}
+.k-sj .ps div{border:2px dashed var(--ln);border-radius:14px;padding:10px 18px}
+.k-sj .ps dd{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.9rem}
+.k-sj .pb li::before{width:11px;height:6px;top:.55em;left:1px;background:none;border-left:3px solid #f7941d;border-bottom:3px solid #f7941d;border-radius:0;transform:rotate(-45deg)}
+.k-sj .pg{border-top:2px dashed var(--ln)}
+
+.k-of{--sf:#fff5f8;--sf2:#ffdbe7;--ln:#f8c3d5;--ac:#c2185b;--hot:#c2185b;--tx:#3a2029;--mu:#7a5563;--leaf-t:#4a5a26;border-radius:120px 24px 24px 24px;color:var(--tx)}
+.pm.of{background:#cfc7bd}.pm.of img{object-fit:cover;object-position:50% 60%}
+.k-of h3{font-family:"Playfair Display",serif;font-weight:700;color:var(--leaf-t);letter-spacing:0}
+.k-of .ps{border:0;padding:14px 0;gap:0;background:var(--sf2);border-radius:18px;justify-content:stretch;grid-template-columns:1.5fr 1fr 1fr}
+.k-of .ps div{padding:0 20px}.k-of .ps div+div{border-left:1px solid var(--ln)}
+.k-of .ps dd{font-family:"Playfair Display",serif;font-weight:700}
+.k-of .pb li::before{width:6px;height:6px;top:.58em;left:4px;border-radius:50%;transform:none;background:#f2c14e;box-shadow:0 -5px 0 -1px var(--ac),0 5px 0 -1px var(--ac),5px 0 0 -1px var(--ac),-5px 0 0 -1px var(--ac)}
+.k-of .pg a{border-radius:16px}
+.k-of .pm .n{left:auto;right:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .k-of{--sf:#26121b;--sf2:#331826;--ln:#55293d;--ac:#ff86b3;--hot:#ff86b3;--tx:#fdeaf1;--mu:#d3a9ba;--leaf-t:#c5d49a}}
+:root[data-theme="dark"] .k-of{--sf:#26121b;--sf2:#331826;--ln:#55293d;--ac:#ff86b3;--hot:#ff86b3;--tx:#fdeaf1;--mu:#d3a9ba;--leaf-t:#c5d49a}
+@media (max-width:820px){.pm.of{min-height:300px!important}.k-of{border-radius:70px 24px 24px 24px}.k-of .ps div{padding:0 12px}}
+
+.k-tp{--sf:#27150b;--sf2:#1c0e06;--ln:#55371f;--tx:#fbeedb;--mu:#d3b897;--ac:#f0c063;--hot:#f29bb0;--bg:#27150b;border-radius:24px;color:var(--tx)}
+.k-tp .pb{background:radial-gradient(circle at 88% 12%,rgba(240,192,99,.17) 0 34px,transparent 36px),radial-gradient(circle at 96% 24%,rgba(240,192,99,.1) 0 52px,transparent 54px),radial-gradient(circle at 78% 5%,rgba(240,192,99,.1) 0 22px,transparent 24px)}
+.k-tp h3{font-family:"Cinzel Decorative",serif;font-weight:700;color:var(--ac);letter-spacing:0}
+.k-tp .ps{border-style:double;border-width:3px 0;border-color:var(--ln)}
+.k-tp .ps dd{font-family:"Cinzel Decorative",serif;font-weight:700}
+.k-tp .pb li:nth-child(1)::before{background:#f0708f}.k-tp .pb li:nth-child(2)::before{background:#3fc0ae}.k-tp .pb li:nth-child(3)::before{background:#a06be0}
+.k-tp .pg figure{background:#fdf3e2;padding:9px 9px 12px;border-radius:3px;box-shadow:0 10px 22px -10px rgba(0,0,0,.8)}
+.k-tp .pg figcaption{color:#5b3a1f}.k-tp .pg a{border-radius:1px;border:0}
+.k-tp .pg figure:nth-child(odd){transform:rotate(-1.4deg)}.k-tp .pg figure:nth-child(even){transform:rotate(1.2deg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .k-af{--sf:#0e2216;--sf2:#14301f;--ln:#234a31;--ac:#5fd588;--hot:#ff8a80;--tx:#eaf7ec;--mu:#a3c2ab}:root:not([data-theme="light"]) .k-sj{--sf:#211b10;--sf2:#2c2415;--ln:#4a3d22;--ac:#ffad42;--hot:#ffad42;--tx:#fdf4df;--mu:#c4b697}}
+:root[data-theme="dark"] .k-af{--sf:#0e2216;--sf2:#14301f;--ln:#234a31;--ac:#5fd588;--hot:#ff8a80;--tx:#eaf7ec;--mu:#a3c2ab}:root[data-theme="dark"] .k-sj{--sf:#211b10;--sf2:#2c2415;--ln:#4a3d22;--ac:#ffad42;--hot:#ffad42;--tx:#fdf4df;--mu:#c4b697}
+@media (min-width:821px){
+  .k-tw{grid-template-columns:1fr;grid-template-rows:none}
+  .k-tw .pm{display:grid;grid-template-columns:1fr 1.14fr;align-items:stretch;gap:16px;padding:24px 24px 0;min-height:0;border:0}
+  .k-tw .pm .n{top:36px;left:36px}
+  .k-tw .pm a{height:100%}.k-tw .pm img{height:100%;object-fit:cover;object-position:right}
+  .k-tw .pb{display:grid;grid-template-columns:5fr 7fr;column-gap:44px;grid-template-rows:auto auto auto 1fr}
+  .k-tw .pb>*{grid-column:1}.k-tw .pb ul{grid-column:2;grid-row:1/4}.k-tw .pb .tags{grid-column:2;grid-row:4;margin-top:0}.k-tw .pb .row{grid-column:1/-1}
+  .k-af,.k-tp{grid-template-columns:1fr 400px}
+  .k-af .pm,.k-tp .pm{grid-column:2;grid-row:1;border-right:0;border-left:1px solid var(--ln)}
+  .k-af .pb,.k-tp .pb{grid-column:1;grid-row:1}
+  .k-tp .pg{padding:28px 28px 32px;gap:22px}
+}
+@media (min-width:821px) and (max-width:1000px){.k-af,.k-tp{grid-template-columns:1fr 300px}}
+@media (max-width:820px){.k-af{border-radius:30px}.k-sj .ps dd{font-size:1.4rem;white-space:nowrap}.k-af .ps,.k-sj .ps{gap:8px}.k-af .ps div,.k-sj .ps div,.k-tw .ps div{padding:10px 12px}.k-tp .pg{padding-top:24px;padding-bottom:26px}}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -587,7 +653,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     <dl class="facts st">
       <div><dt class="mono">Active users</dt><dd>10<small>On my solo live app</small></dd></div>
       <div><dt class="mono">AWS</dt><dd>4×<small>Academy badges</small></dd></div>
-      <div><dt class="mono">Projects</dt><dd>4<small>1 live app, 3 prototypes</small></dd></div>
+      <div><dt class="mono">Projects</dt><dd>5<small>2 live, 3 prototypes</small></dd></div>
       <div><dt class="mono">Graduation</dt><dd>2028<small>Accelerated 3.5 yrs</small></dd></div>
     </dl>
   </div>
@@ -625,7 +691,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
 <section id="work"><div class="w">
   <div class="sh rv"><div class="mono">02 — Projects</div><div><h2>Selected <em>projects.</em></h2><p class="sub">Each one started as a real problem, then went through requirements, documentation and a prototype.</p></div></div>
   <div class="pl">
-    <article class="pc rv">
+    <article class="pc rv k-tw">
       <div class="pm tw"><span class="n mono">01</span><a href="https://crypto-chart-three.vercel.app" target="_blank" rel="noopener" aria-label="Open Trading Wow live app"><img src="tradingwow-cover.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Trading Wow logo: free crypto, stock and macro charts"></a><a href="tradingwow-chart.jpg" target="_blank" rel="noopener" aria-label="Open Trading Wow chart full size"><img src="tradingwow-chart.jpg" width="1500" height="688" loading="lazy" decoding="async" alt="Trading Wow BTC chart with patterns, trendlines and support levels drawn automatically"></a></div>
       <div class="pb">
         <div class="meta mono">Independent project · Solo · Live web app</div>
@@ -638,21 +704,34 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
       </div>
       <div class="pg" tabindex="0" role="group" aria-label="Project screens"><figure><a href="tradingwow-1-ai.jpg" target="_blank" rel="noopener"><img src="tradingwow-1-ai.jpg" width="522" height="326" loading="lazy" decoding="async" alt="TW AI answer card with BTC score, RSI, support and resistance"></a><figcaption>TW AI reads BTC on three timeframes</figcaption></figure><figure><a href="tradingwow-2-data.jpg" target="_blank" rel="noopener"><img src="tradingwow-2-data.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Trading Wow liquidations page with a treemap by coin"></a><figcaption>Liquidations page in the Data Center</figcaption></figure><figure><a href="tradingwow-3-market.jpg" target="_blank" rel="noopener"><img src="tradingwow-3-market.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Trading Wow market cap page with key figures and a chart"></a><figcaption>Total market cap and its history</figcaption></figure><figure><a href="tradingwow-4-indicators.jpg" target="_blank" rel="noopener"><img src="tradingwow-4-indicators.jpg" width="824" height="515" loading="lazy" decoding="async" alt="Trading Wow indicator menu grouped by category"></a><figcaption>Indicator menu with one-click presets</figcaption></figure></div>
     </article>
-    <article class="pc rv">
-      <div class="pm af"><span class="n mono">02</span><img src="allfresh-hero.jpg" width="990" height="910" loading="lazy" decoding="async" alt="Three AllFresh app screens: cart with AI recipes, home and recipe detail"></div>
+    <article class="pc rv k-of">
+      <div class="pm of"><span class="n mono">02</span><img src="olivia-hero.jpg" width="480" height="598" loading="lazy" decoding="async" alt="Olivia Floristry bloom box with pink roses, gerberas and cream chrysanthemums"></div>
+      <div class="pb">
+        <div class="meta mono">Own business · Co-founder &amp; PM · Live website</div>
+        <h3>Olivia Floristry</h3>
+        <p class="pi">A floral shop in Gading Serpong that takes its orders over WhatsApp. The site lets customers <b>choose, customise and fill in the details first</b>, so each chat starts with a complete order.</p>
+        <dl class="ps"><div><dt>orders a month in peak season</dt><dd>20–30</dd></div><div><dt>Google Maps rating</dt><dd>5.0</dd></div><div><dt>Google reviews</dt><dd>27</dd></div></dl>
+        <ul><li><b>My role</b>: Co-Founder and Project Manager. I built and developed the website and the business processes behind it, covering orders, stock and finances.</li><li><b>Custom bouquet builder</b>: customers start from a budget, then pick type, size, flowers and colours, and see a summary as they go.</li><li>The cart collects name, date, time and delivery method, then <b>writes the WhatsApp order automatically</b>.</li><li>The catalog has search, sorting and categories, and every price is shown up front as a starting price.</li></ul>
+        <div class="tags"><span>Project management</span><span>Web development</span><span>Business process</span><span>WhatsApp ordering</span></div>
+        <div class="row"><a class="btn o sm" href="https://olivia-floristry.vercel.app" target="_blank" rel="noopener">Visit the website ↗</a></div>
+      </div>
+      <div class="pg" tabindex="0" role="group" aria-label="Project screens"><figure><a href="olivia-1-home.jpg" target="_blank" rel="noopener"><img src="olivia-1-home.jpg" width="1168" height="730" loading="lazy" decoding="async" alt="Olivia Floristry home page with bouquet photos"></a><figcaption>Home page</figcaption></figure><figure><a href="olivia-2-catalog.jpg" target="_blank" rel="noopener"><img src="olivia-2-catalog.jpg" width="1168" height="730" loading="lazy" decoding="async" alt="Catalog with search, categories and four bouquets"></a><figcaption>Catalog with search and categories</figcaption></figure><figure><a href="olivia-3-custom.jpg" target="_blank" rel="noopener"><img src="olivia-3-custom.jpg" width="1168" height="730" loading="lazy" decoding="async" alt="Custom bouquet builder with budget, type and size choices"></a><figcaption>Custom bouquet, starting from a budget</figcaption></figure><figure><a href="olivia-4-order.jpg" target="_blank" rel="noopener"><img src="olivia-4-order.jpg" width="606" height="379" loading="lazy" decoding="async" alt="Cart with delivery method, estimated total and WhatsApp order button"></a><figcaption>Cart that sends the order to WhatsApp</figcaption></figure></div>
+    </article>
+    <article class="pc rv k-af">
+      <div class="pm af"><span class="n mono">03</span><img src="allfresh-hero.jpg" width="990" height="910" loading="lazy" decoding="async" alt="Three AllFresh app screens: cart with AI recipes, home and recipe detail"></div>
       <div class="pb">
         <div class="meta mono">Campus minor project · Team of 5 · App prototype</div>
         <h3>AllFresh</h3>
         <p class="pi">AllFresh sells fresh produce, but customers still had to visit the store, remote orders were handled over chat, and shoppers often didn't know what to cook. We designed <b>one app that covers all three</b>.</p>
         <dl class="ps"><div><dt>prototype screens</dt><dd>22</dd></div><div><dt>use cases</dt><dd>12+</dd></div><div><dt>AI features</dt><dd>3</dd></div></dl>
-        <ul><li><b>My part</b>: gathered the system requirements, documented 12+ use cases with use case, ERD and activity diagrams, and worked on the AI recipe feature and the Figma screens.</li><li><b>Fresh AI</b> suggests recipes from what is already in the cart, shows how many ingredients you have, and adds the missing ones in one tap.</li><li>The order flow covers pickup or delivery, e-wallet, QRIS and virtual account payment, then live tracking, so nothing is written down from chat anymore.</li><li>Next step: usability testing with real AllFresh customers. This is a prototype, not a launched app.</li></ul>
+        <ul><li><b>My part</b>: gathered the system requirements, documented 12+ use cases with use case, ERD and activity diagrams, and worked on the AI recipe feature. The Figma screens were designed as a team.</li><li><b>Fresh AI</b> suggests recipes from what is already in the cart, shows how many ingredients you have, and adds the missing ones in one tap.</li><li>The order flow covers pickup or delivery, e-wallet, QRIS and virtual account payment, then live tracking, so nothing is written down from chat anymore.</li><li>Next step: usability testing with real AllFresh customers. This is a prototype, not a launched app.</li></ul>
         <div class="tags"><span>Use Case</span><span>ERD</span><span>Activity Diagram</span><span>UI/UX</span><span>AI</span></div>
         <div class="row"><a class="btn o sm" href="allfresh-case-study.pdf" target="_blank" rel="noopener">Case study (PDF)</a><a class="btn o sm" href="https://www.figma.com/design/TqcmkivYKY0wuFW2Uls1K5/Untitled?node-id=0-1&amp;t=5bgp4MK5XV7DmSv2-1" target="_blank" rel="noopener">Open Figma design ↗</a></div>
       </div>
       <div class="pg" tabindex="0" role="group" aria-label="Project screens"><figure><a href="allfresh-1-flow.jpg" target="_blank" rel="noopener"><img src="allfresh-1-flow.jpg" width="890" height="556" loading="lazy" decoding="async" alt="AllFresh user flow with connected prototype screens"></a><figcaption>Main user flow, from welcome to product</figcaption></figure><figure><a href="allfresh-2-cart-ai.jpg" target="_blank" rel="noopener"><img src="allfresh-2-cart-ai.jpg" width="840" height="525" loading="lazy" decoding="async" alt="AllFresh cart with AI recipe suggestions and a relevance score"></a><figcaption>Fresh AI suggests recipes from the cart</figcaption></figure><figure><a href="allfresh-3-cook-ai.jpg" target="_blank" rel="noopener"><img src="allfresh-3-cook-ai.jpg" width="960" height="600" loading="lazy" decoding="async" alt="AllFresh Cook with Fresh AI screen and its sequence diagram"></a><figcaption>Find a dish by ingredients, time and diet</figcaption></figure><figure><a href="allfresh-4-checkout.jpg" target="_blank" rel="noopener"><img src="allfresh-4-checkout.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Four AllFresh screens: checkout, payment, success and tracking"></a><figcaption>Checkout, payment and order tracking</figcaption></figure></div>
     </article>
-    <article class="pc rv">
-      <div class="pm saji"><span class="n mono">03</span><img src="saji-logo.jpg" width="363" height="271" loading="lazy" decoding="async" alt="Saji logo: Surplus and Affordable Just-In-time"><a href="saji-screens.jpg" target="_blank" rel="noopener" aria-label="Open Saji prototype screens full size"><img src="saji-screens.jpg" width="1969" height="1040" loading="lazy" decoding="async" alt="Saji app prototype screens: allergy check, home, catalog and Kenapa SAJI page"></a></div>
+    <article class="pc rv k-sj">
+      <div class="pm saji"><span class="n mono">04</span><img src="saji-logo.jpg" width="363" height="271" loading="lazy" decoding="async" alt="Saji logo: Surplus and Affordable Just-In-time"><a href="saji-screens.jpg" target="_blank" rel="noopener" aria-label="Open Saji prototype screens full size"><img src="saji-screens.jpg" width="1969" height="1040" loading="lazy" decoding="async" alt="Saji app prototype screens: allergy check, home, catalog and Kenapa SAJI page"></a></div>
       <div class="pb">
         <div class="meta mono">Venture Creation course · Team lead · Team of 5</div>
         <h3>Saji</h3>
@@ -664,8 +743,8 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
       </div>
       <div class="pg" tabindex="0" role="group" aria-label="Project screens"><figure><a href="saji-1-explore.jpg" target="_blank" rel="noopener"><img src="saji-1-explore.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Saji explore, filter and product screens"></a><figcaption>Explore, filter and product page</figcaption></figure><figure><a href="saji-2-payment.jpg" target="_blank" rel="noopener"><img src="saji-2-payment.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Saji order review, payment and confirmation screens"></a><figcaption>Review, pay and confirm an order</figcaption></figure><figure><a href="saji-3-feedback.jpg" target="_blank" rel="noopener"><img src="saji-3-feedback.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Saji feedback grid with sticky notes in four quadrants"></a><figcaption>Feedback grid from user interviews</figcaption></figure><figure><a href="saji-4-decisions.jpg" target="_blank" rel="noopener"><img src="saji-4-decisions.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Saji table of feedback, decision and reason"></a><figcaption>Decision and reason for each feedback item</figcaption></figure></div>
     </article>
-    <article class="pc rv">
-      <div class="pm logo treasure"><span class="n mono">04</span><img src="treasure-pop-logo.png" width="720" height="720" loading="lazy" decoding="async" alt="Treasure Pop logo: a jewelry jar popping open with gems"></div>
+    <article class="pc rv k-tp">
+      <div class="pm logo treasure"><span class="n mono">05</span><img src="treasure-pop-logo.png" width="720" height="720" loading="lazy" decoding="async" alt="Treasure Pop logo: a jewelry jar popping open with gems"></div>
       <div class="pb">
         <div class="meta mono">Group project · Team of 5</div>
         <h3>Treasure Pop</h3>
